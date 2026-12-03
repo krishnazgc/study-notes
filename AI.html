@@ -171,11 +171,145 @@ Most generative AI today is built on large neural networks trained on huge datas
 
 NLP is a branch of AI which enables machines to understand, interpret, and manipulate human language.
 
+21. What is embedding ?
+
+An embedding is a way of representing data, usually text, images, or audio, as a list of numbers (a vector) so that a computer can measure 
+how similar two things are in meaning.
+
+For example, the words "dog" and "puppy" would get vectors that sit close together in this numerical space, while "dog" and "tax return" would sit far apart. 
+The numbers aren't meaningful one at a time. What matters is the overall pattern and the distances between vectors.
+
+Embeddings are produced by machine learning models trained on large amounts of data. 
+The model learns to place related items near each other. Once you have them, they're useful for:
+
+Semantic search: finding documents that match the meaning of a query, not just its exact keywords.
+Recommendations: finding items similar to what a user already likes.
+Retrieval for AI systems: pulling relevant passages from a knowledge base to give a language model context.
+Clustering and classification: grouping similar items together.
+
+In the context of Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG), 
+an embedding is a numerical vector representation of data (text, images, code, etc.) that captures its semantic meaning.
+
+Think of it this way:
+
+Raw text: "How do I reset my password?"
+Embedding: [0.23, -0.81, 0.45, ...] (often hundreds or thousands of numbers)
+
+The vector itself is not human-readable, but texts with similar meanings end up close together in the vector space.
+
+Why embeddings are needed
+
+LLMs understand language conceptually, but computers need numbers for efficient storage and comparison.
+
+For example:
+
+Text											Meaning
+"How do I reset my password?"					Password recovery
+"I forgot my password. What should I do?"		Password recovery
+"How do I update my billing address?"			Account management
+
+The first two sentences will have embeddings that are very close to each other, while the third will be farther away.
+
+Embeddings in RAG
+
+A typical RAG pipeline works like this:
+
+1. Documents are chunked
+
+A document:
+
+Employee Handbook
+Section 5: Leave Policy...
+
+
+is split into smaller chunks:
+
+Chunk 1: Introduction
+Chunk 2: Leave Policy
+Chunk 3: Benefits
+Chunk 4: Travel Policy
+2. Generate embeddings
+
+Each chunk is converted into an embedding using an embedding model such as:
+
+OpenAI text-embedding-3-large
+Azure OpenAI Embeddings
+Cohere Embed
+BGE (BAAI General Embedding)
+E5 Embeddings
+
+Example:
+
+Chunk 1 → [0.12, 0.56, ...]
+Chunk 2 → [0.78, -0.21, ...]
+Chunk 3 → [-0.17, 0.44, ...]
+
+3. Store in a Vector Database
+
+Embeddings are stored in vector databases such as:
+
+Azure AI Search
+Pinecone
+Weaviate
+Milvus
+Chroma
+Qdrant
+
+Each record contains:
+
+Vector embedding
++
+Original text chunk
++
+Metadata
+
+4. User asks a question
+How many annual leave days do employees get?
+
+
+The question is also converted into an embedding.
+
+5. Similarity Search
+
+The vector database compares the question embedding with all stored document embeddings.
+
+Common similarity metrics:
+
+Cosine Similarity (most common)
+Dot Product
+Euclidean Distance
+
+The chunks whose embeddings are closest to the query are retrieved.
+
+6. Send context to the LLM
+
+Retrieved chunk:
+
+Employees are entitled to 20 annual leave days per year.
+
+
+Prompt sent to LLM:
+
+Context:
+Employees are entitled to 20 annual leave days per year.
+
+Question:
+How many annual leave days do employees get?
+
+
+The LLM generates an answer using the retrieved context rather than relying solely on its training data.
+
+Why embeddings are powerful
+
+Embeddings enable semantic search, not just keyword matching.	  
+	  
+
 
 <b><u> Agentic AI Development</u></b>
 	  
 The files below are what agentic coding tools (such as Claude Code) read, plus the docs agents need to work safely.
 Treat the first group as the minimum and the second as recommended.
+  
 
 Minimum set
 -----------
